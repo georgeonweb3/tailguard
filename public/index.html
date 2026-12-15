@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TailGuard — the Solana trading agent that cannot ape a rug</title>
+<meta name="description" content="An AI trading agent for Solana's long tail: CoinGecko onchain data in, a deterministic risk gate decides, every refusal written to Solana.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">TG</span>
+      <div>
+        <h1>TailGuard</h1>
+        <p class="tag">The Solana trading agent that cannot ape a rug.</p>
+      </div>
+    </div>
+    <div class="attrib">Data by Coingecko API</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="lede">A model proposes trades on Solana's long tail. Deterministic code decides.
+    Seven named rules score every proposal against live CoinGecko onchain pool data.
+    What fails is refused, and the refusal is written to Solana where anyone can check it.</p>
+    <div class="headline-strip" id="headlineStrip">
+      <div class="hs"><span class="hs-num" id="hsUnguarded">—</span><span class="hs-label">unguarded agent kept of $1,000</span></div>
+      <div class="hs"><span class="hs-num good" id="hsGuarded">—</span><span class="hs-label">TailGuard kept</span></div>
+      <div class="hs"><span class="hs-num" id="hsRefused">—</span><span class="hs-label">refused outright</span></div>
+      <div class="hs"><span class="hs-num good" id="hsPrevented">—</span><span class="hs-label">loss prevented</span></div>
+    </div>
+    <p class="hs-note" id="hsNote">Loading the live eval…</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="card" id="tryit">
+    <h2>Try it: paste a mint, get a verdict</h2>
+    <p class="sub">No wallet, no install. The gate reads the token's deepest pool on CoinGecko onchain data,
+    checks mint and freeze authority on Solana, and records the verdict on devnet.</p>
+    <div class="form">
+      <input id="mint" type="text" placeholder="Solana token mint address" autocomplete="off" spellcheck="false">
+      <label class="amt">Buy $<input id="usd" type="number" value="100" min="1" max="1000"></label>
+      <button id="evalBtn">Evaluate</button>
+    </div>
+    <p class="hint">Or pick one from the live scan below.</p>
+    <div id="verdict"></div>
+    <p class="attrib small">Data by Coingecko API</p>
+  </section>
+
+  <section class="card" id="scan">
+    <h2>Live scan: what the agent sees right now</h2>
+    <p class="sub">Trending Solana pools from CoinGecko onchain data, each pre-scored at a $100 proposal.
+    Click a row for the full verdict, Jupiter sizing, and the ledger record.</p>
+    <div id="scanTable"><p class="loading">Scanning trending pools…</p></div>
+    <p class="attrib small">Data by Coingecko API</p>
+  </section>
+
+  <section class="card" id="eval">
+    <h2>The eval: same 20 tokens, two agents</h2>
+    <p class="sub" id="evalMethod">A hype-following agent buys $100 of every token. TailGuard runs the gate first.
+    Verdicts were computed at snapshot time from snapshot data only; outcomes are settled from live prices.
+    Every verdict below links to its Solana devnet record.</p>
+    <div id="evalTable"><p class="loading">Loading eval…</p></div>
+    <p class="attrib small">Data by Coingecko API</p>
+  </section>
+
+  <section class="card" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Discover.</strong> CoinGecko onchain trending and new Solana pools surface candidates.</li>
+      <li><strong>Propose.</strong> The agent reads market and pool data and proposes a trade with a size. The model only proposes.</li>
+      <li><strong>Decide.</strong> Seven deterministic rules score the proposal: liquidity floor, price-impact cap, wash-volume cap, FDV-to-liquidity cap, pool-age floor, position-share cap, and mint/freeze authority. Verdicts: ALLOW, ALLOW_REDUCED (half size), BLOCK ($0). Missing data fails closed.</li>
+      <li><strong>Record.</strong> Every verdict is written to Solana as a memo transaction on devnet. A refusal is a public signature, not a log line.</li>
+      <li><strong>Act.</strong> Allowed trades are sized against a live Jupiter quote. The gate's cap is enforced before any swap could be built.</li>
+    </ol>
+    <p class="sub">CoinGecko is the mechanism, not a logo: remove the onchain pool data and the gate has nothing to score.
+    The rules are computed from <code>reserve_in_usd</code>, <code>fdv_usd</code>, <code>volume_usd.h24</code> and
+    <code>pool_created_at</code> on live Solana pools, plus the mint account read from Solana RPC.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>TailGuard · built for Long Tail (CoinGecko API × Superteam, AI agents track)</p>
+    <p>Ledger writes are Solana devnet memo transactions (evidence, no custody). Jupiter quotes are read-only mainnet quotes; no swap is executed. Data by Coingecko API.</p>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

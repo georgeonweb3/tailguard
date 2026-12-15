@@ -1,0 +1,17 @@
+{
+  "description": "An AI trading agent for Solana long-tail tokens that cannot ape a rug: CoinGecko onchain data in, deterministic risk gate decides, every refusal written to Solana.",
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "tailguard",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/risk-gate.test.js test/solana.test.js",
+    "eval": "node eval/run-eval.js",
+    "eval:live": "node eval/run-eval.js --live",
+    "snapshot": "node eval/run-eval.js --snapshot",
+    "settle": "node eval/run-eval.js --settle"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
